@@ -1,0 +1,29 @@
+import { useRef } from "react";
+import { useAnimation } from "../animations";
+
+export function Manifesto() {
+    const cont = useRef(null);
+    useAnimation(cont);
+    return (
+        <section
+            ref={cont}
+            className="h-screen w-full bg-midnight flex items-center text-silver relative overflow-hidden"
+        >
+            <div className="flex flex-col justify-center h-full w-full lg:max-w-2xl z-20 p-6 lg:px-20">
+                <span className="slide-up flex flex-col gap-8">
+                    <span className="text-7xl font-hero">
+                        <h1>LIMITS ARE MADE TO BE</h1>
+                        <h1 className="text-solar">QUESTIONED</h1>
+                    </span>
+                    <span className="flex flex-col">
+                        <p className="slide-up text-lg font-body text-wrap">
+                            From jumping out of the stratosphere to pushing
+                            human endurance past every ceiling—every legend
+                            started by refusing to stay on the ground.
+                        </p>
+                    </span>
+                </span>
+            </div>
+        </section>
+    );
+}
