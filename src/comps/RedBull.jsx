@@ -29,7 +29,7 @@ const RedBullModel = () => {
                 trigger: "#modelCont",
                 start: "top top",
                 end: "bottom bottom",
-                scrub: 0.5,
+                scrub: 0.8,
             },
         });
 
@@ -40,9 +40,9 @@ const RedBullModel = () => {
         });
 
         gsap.set(model.current.rotation, {
-            x: -0.1,
-            y: 1.8,
-            z: 0.15,
+            x: -0.15,
+            y: 2,
+            z: 0.2,
         });
 
         gsap.to(innerModel.current.position, {
@@ -58,7 +58,7 @@ const RedBullModel = () => {
             repeat: -1,
             yoyo: true,
             duration: 3,
-            ease: "power1.inOut",
+            ease: "power2.inOut",
         });
 
         t1.to(model.current.position, {
@@ -66,9 +66,9 @@ const RedBullModel = () => {
         }).to(
             model.current.rotation,
             {
-                x: 0.1,
-                y: 2.6,
-                z: -0.1,
+                x: 0.15,
+                y: 2.8,
+                z: -0.2,
             },
             "<",
         );
@@ -78,9 +78,9 @@ const RedBullModel = () => {
         }).to(
             model.current.rotation,
             {
-                x: -0.1,
-                y: 1.8,
-                z: 0.15,
+                x: -0.15,
+                y: 2,
+                z: 0.2,
             },
             "<",
         );
@@ -105,8 +105,8 @@ export function RedBull() {
                     className="bg-transparent h-full w-full"
                     camera={{ position: [0, 0, 12], fov: 40 }}
                 >
-                    <ambientLight intensity={0.9} color={"white"} />
-                    <Environment preset="studio" />
+                    <ambientLight intensity={1} color={"white"} />
+                    <Environment preset="city" />
                     <RedBullModel />
                 </Canvas>
             </div>
