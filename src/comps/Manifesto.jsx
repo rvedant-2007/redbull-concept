@@ -25,7 +25,7 @@ export function Manifesto() {
                     </span>
                 </span>
             </div>
-            <div className="absolute inset-0 w-full h-full flex items-center justify-center text-[25rem] font-hero tracking-tighter text-silver/10">
+            <div className="absolute inset-0 w-full h-full flex items-center justify-center text-[10rem] lg:text-[25rem] font-hero tracking-tighter text-silver/10">
                 ENERGY
             </div>
         </section>
