@@ -12,3 +12,7 @@
     --font-body: "Inter", sans-serif;
     --font-sub: "IBM Plex Mono", sans-serif;
 }
+
+html {
+    scroll-behavior: smooth;
+}

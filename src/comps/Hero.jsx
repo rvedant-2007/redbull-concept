@@ -9,6 +9,7 @@ export function Hero() {
     return (
         <section
             ref={cont}
+            id="hero"
             className="h-screen w-full bg-[url('/images/hero_bg.png')] bg-cover bg-center flex text-silver relative overflow-hidden"
         >
             <div className="h-[40vh] w-full absolute bottom-0 bg-linear-to-t from-black to-transparent"></div>

@@ -37,6 +37,7 @@ export function Inside() {
     return (
         <section
             ref={cont}
+            id="inside"
             className="h-screen w-full bg-transparent flex items-center text-silver relative z-10"
         >
             <div className="curtain-children flex flex-col h-full w-full p-8 lg:px-40 lg:py-18">

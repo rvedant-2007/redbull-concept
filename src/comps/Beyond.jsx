@@ -5,6 +5,8 @@ import { useRef } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+import { useAnimation } from "../animations";
+
 const CARDS = [
     {
         id: "1",
@@ -29,6 +31,8 @@ export function Beyound() {
     const a = 30;
 
     const cont = useRef(null);
+
+    useAnimation(cont);
 
     useGSAP(
         () => {
@@ -100,9 +104,10 @@ export function Beyound() {
     return (
         <section
             ref={cont}
-            className="relative flex flex-col items-center h-screen w-full bg-midnight text-silver p-12"
+            id="beyond"
+            className="relative flex flex-col items-center h-screen w-full bg-midnight text-silver p-12 overflow-hidden"
         >
-            <span className="font-hero text-6xl text-center">
+            <span className="slide-up font-hero text-6xl text-center">
                 <h1>THE WORLD IS OUR</h1>
                 <h1 className="text-solar">PLAYGROUND</h1>
             </span>
