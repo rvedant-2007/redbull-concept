@@ -4,6 +4,7 @@ import { Manifesto } from "./comps/Manifesto";
 import { Inside } from "./comps/Inside";
 import { Editions } from "./comps/Editions";
 import { Beyound } from "./comps/Beyond";
+import { Footer } from "./comps/Footer";
 
 export default function App() {
     return (
@@ -18,6 +19,7 @@ export default function App() {
             <section className="relative z-30 bg-midnight">
                 <Editions />
                 <Beyound />
+                <Footer />
             </section>
         </main>
     );
