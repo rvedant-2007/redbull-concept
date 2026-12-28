@@ -7,6 +7,7 @@ export function Manifesto() {
     return (
         <section
             ref={cont}
+            id="manifesto"
             className="h-screen w-full bg-midnight flex items-center justify-end text-silver relative overflow-hidden p-6 lg:px-40"
         >
             <div className="flex flex-col justify-center h-full w-full lg:max-w-2xl z-20">
@@ -23,6 +24,9 @@ export function Manifesto() {
                         </p>
                     </span>
                 </span>
+            </div>
+            <div className="absolute inset-0 w-full h-full flex items-center justify-center text-[25rem] font-hero tracking-tighter text-silver/10">
+                ENERGY
             </div>
         </section>
     );
