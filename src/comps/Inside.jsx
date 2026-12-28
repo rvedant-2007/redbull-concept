@@ -1,15 +1,45 @@
 import { useRef } from "react";
 import { useAnimation } from "../animations";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function Inside() {
     const cont = useRef(null);
+
+    useGSAP(() => {
+        {
+            ScrollTrigger.create({
+                trigger: cont.current,
+                pin: true,
+                pinSpacing: false,
+                start: "top top",
+                end: "+=100%",
+                scrub: 0.8,
+            });
+
+            gsap.to(".curtain-children", {
+                scale: 0.95,
+                opacity: 0,
+                scrollTrigger: {
+                    trigger: cont.current,
+                    start: "top top",
+                    end: "+=100%",
+                    scrub: 0.8,
+                },
+            });
+        }
+    });
+
     useAnimation(cont);
     return (
         <section
             ref={cont}
             className="curtain-pin h-screen w-full bg-midnight flex items-center text-silver relative"
         >
-            <div className="flex flex-col h-full w-full z-15 p-8 lg:px-40 lg:py-18">
+            <div className="curtain-children flex flex-col h-full w-full z-15 p-8 lg:px-40 lg:py-18">
                 <span className="slide-up font-hero text-5xl self-center lg:self-start">
                     <h1>SMALL CAN. BIG CHARACTER.</h1>
                 </span>

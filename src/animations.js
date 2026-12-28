@@ -46,28 +46,6 @@ export function useAnimation(scope) {
                     overwrite: true,
                 },
             );
-
-            if (scope.current.classList.contains("curtain-pin")) {
-                ScrollTrigger.create({
-                    trigger: scope.current,
-                    start: "top top",
-                    end: "+=100%",
-                    pin: true,
-                    pinSpacing: false,
-                });
-
-                gsap.to(scope.current.children[0], {
-                    scale: 0.9,
-                    opacity: 0.4,
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: scope.current,
-                        start: "top top",
-                        end: "+=100%",
-                        scrub: true,
-                    },
-                });
-            }
         },
         { scope },
     );
