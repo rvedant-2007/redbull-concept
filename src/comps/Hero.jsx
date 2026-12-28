@@ -13,7 +13,7 @@ export function Hero() {
         >
             <div className="h-[40vh] w-full absolute bottom-0 bg-linear-to-t from-black to-transparent"></div>
 
-            <div className="flex flex-col justify-center h-full w-full z-20">
+            <div className="flex flex-col justify-center h-full w-full z-10">
                 <span className="font-body text-3xl absolute top-8 left-8">
                     <h1>Red Bull</h1>
                 </span>

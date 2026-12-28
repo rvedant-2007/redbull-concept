@@ -19,12 +19,12 @@ export function useAnimation(scope) {
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.5,
+                        duration: 0.8,
                         ease: "power1.out",
                         overwrite: true,
                         scrollTrigger: {
                             trigger: e,
-                            start: "top 90%",
+                            start: "top 75%",
                         },
                     },
                 );

@@ -37,9 +37,9 @@ export function Inside() {
     return (
         <section
             ref={cont}
-            className="curtain-pin h-screen w-full bg-midnight flex items-center text-silver relative"
+            className="h-screen w-full bg-transparent flex items-center text-silver relative z-10"
         >
-            <div className="curtain-children flex flex-col h-full w-full z-15 p-8 lg:px-40 lg:py-18">
+            <div className="curtain-children flex flex-col h-full w-full p-8 lg:px-40 lg:py-18">
                 <span className="slide-up font-hero text-5xl self-center lg:self-start">
                     <h1>SMALL CAN. BIG CHARACTER.</h1>
                 </span>

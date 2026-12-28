@@ -10,7 +10,7 @@ export function Manifesto() {
             id="manifesto"
             className="h-screen w-full bg-midnight flex items-center justify-end text-silver relative overflow-hidden p-6 lg:px-40"
         >
-            <div className="flex flex-col justify-center h-full w-full lg:max-w-2xl z-20">
+            <div className="flex flex-col justify-center h-full w-full lg:max-w-2xl z-10">
                 <span className="slide-up flex flex-col gap-8">
                     <span className="text-7xl font-hero">
                         <h1>LIMITS ARE MADE TO BE</h1>

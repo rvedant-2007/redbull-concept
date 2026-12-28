@@ -3,7 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const RedBullModel = () => {
@@ -98,18 +98,28 @@ const RedBullModel = () => {
 };
 
 export function RedBull() {
+    const [active, setActive] = useState(true);
+
+    useGSAP(() => {
+        ScrollTrigger.create({
+            trigger: "#editions",
+            start: "top top",
+            onEnter: () => setActive(false),
+            onLeaveBack: () => setActive(true),
+        });
+    });
+
     return (
-        <div className="bg-transparent absolute top-0 left-0 w-full h-[calc(100%+100vh)] pointer-events-none z-10">
-            <div className="h-screen w-full sticky top-0">
-                <Canvas
-                    className="bg-transparent h-full w-full"
-                    camera={{ position: [0, 0, 12], fov: 40 }}
-                >
-                    <ambientLight intensity={1} color={"white"} />
-                    <Environment preset="city" />
-                    <RedBullModel />
-                </Canvas>
-            </div>
+        <div className="bg-transparent pointer-events-none h-screen w-full fixed top-0 z-1">
+            <Canvas
+                className="bg-transparent h-full w-full"
+                camera={{ position: [0, 0, 12], fov: 40 }}
+                frameloop={active ? "always" : "never"}
+            >
+                <ambientLight intensity={1} color={"white"} />
+                <Environment preset="city" />
+                <RedBullModel />
+            </Canvas>
         </div>
     );
 }
