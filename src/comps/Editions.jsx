@@ -106,7 +106,7 @@ export function Editions() {
                             <img
                                 src={`${c.img}`}
                                 alt={`${c.id} image`}
-                                className="max-h-[40vh] lg:max-h-[50vh] w-auto"
+                                className="max-h-[40vh] lg:max-h-[50vh] w-auto object-cover object-center"
                             />
                         </div>
                         <div className="lg:absolute lg:right-[20vw] flex flex-col gap-2 lg:gap-4 text-center items-center font-body">
