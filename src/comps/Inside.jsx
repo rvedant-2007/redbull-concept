@@ -5,8 +5,11 @@ export function Inside() {
     const cont = useRef(null);
     useAnimation(cont);
     return (
-        <section ref={cont} className="h-screen w-full bg-midnight flex items-center text-silver relative overflow-hidden">
-            <div className="flex flex-col h-full w-full z-20 p-8 lg:px-40 lg:py-18">
+        <section
+            ref={cont}
+            className="curtain-pin h-screen w-full bg-midnight flex items-center text-silver relative"
+        >
+            <div className="flex flex-col h-full w-full z-15 p-8 lg:px-40 lg:py-18">
                 <span className="slide-up font-hero text-5xl self-center lg:self-start">
                     <h1>SMALL CAN. BIG CHARACTER.</h1>
                 </span>

@@ -99,7 +99,7 @@ const RedBullModel = () => {
 
 export function RedBull() {
     return (
-        <div className="bg-transparent absolute inset-0 pointer-events-none z-10">
+        <div className="bg-transparent absolute top-0 left-0 w-full h-[calc(100%+100vh)] pointer-events-none z-10">
             <div className="h-screen w-full sticky top-0">
                 <Canvas
                     className="bg-transparent h-full w-full"
