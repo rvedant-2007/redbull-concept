@@ -24,7 +24,16 @@ export function Hero() {
                             <h1 className="slide-up-instant">GRAVITY</h1>
                         </span>
                         <span>
-                            <button className="bg-solar text-midnight rounded-full px-4 py-2 font-body cursor-pointer border border-transparent hover:border-solar hover:bg-transparent hover:text-solar transition-colors duration-300">
+                            <button
+                                onClick={() => {
+                                    document
+                                        .getElementById("manifesto")
+                                        ?.scrollIntoView({
+                                            behavior: "smooth",
+                                        });
+                                }}
+                                className="bg-solar text-midnight rounded-full px-4 py-2 font-body cursor-pointer border border-transparent hover:border-solar hover:bg-transparent hover:text-solar transition-colors duration-300"
+                            >
                                 Explore the energy ↓
                             </button>
                         </span>
