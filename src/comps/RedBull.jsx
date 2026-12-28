@@ -15,11 +15,13 @@ const RedBullModel = () => {
     useGSAP(() => {
         let posX = 0;
         let posX2 = 0;
+        let posX3 = 0;
         const mm = gsap.matchMedia();
 
         mm.add("(min-width: 1024px)", () => {
-            posX = -6;
-            posX2 = 6;
+            posX = 5;
+            posX2 = -6;
+            posX3 = 5;
         });
 
         const t1 = gsap.timeline({
@@ -38,8 +40,8 @@ const RedBullModel = () => {
         });
 
         gsap.set(model.current.rotation, {
-            x: 0.1,
-            y: 2.8,
+            x: -0.1,
+            y: 1.8,
             z: 0.15,
         });
 
@@ -64,20 +66,20 @@ const RedBullModel = () => {
         }).to(
             model.current.rotation,
             {
-                x: -0.1,
-                y: 1.5,
+                x: 0.1,
+                y: 2.6,
                 z: -0.1,
             },
             "<",
         );
 
         t1.to(model.current.position, {
-            x: posX,
+            x: posX3,
         }).to(
             model.current.rotation,
             {
-                x: 0.1,
-                y: 2.8,
+                x: -0.1,
+                y: 1.8,
                 z: 0.15,
             },
             "<",

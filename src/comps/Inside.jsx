@@ -6,11 +6,11 @@ export function Inside() {
     useAnimation(cont);
     return (
         <section ref={cont} className="h-screen w-full bg-midnight flex items-center text-silver relative overflow-hidden">
-            <div className="flex flex-col h-full w-full z-20 p-8 lg:px-20 lg:p-12">
-                <span className="slide-up font-hero text-5xl self-center lg:self-end">
+            <div className="flex flex-col h-full w-full z-20 p-8 lg:px-40 lg:p-12">
+                <span className="slide-up font-hero text-5xl self-center lg:self-start">
                     <h1>SMALL CAN. BIG CHARACTER.</h1>
                 </span>
-                <div className="grid grid-cols-2 gap-12 self-end my-auto">
+                <div className="grid grid-cols-2 gap-12 self-start my-auto">
                     <div className="slide-up font-body">
                         <h1 className="text-solar font-bold">75 mg</h1>
                         <h1>Caffeine</h1>
