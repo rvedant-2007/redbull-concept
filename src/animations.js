@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export function useAnimation(scope) {
+export function useAnimation(scope, ready = true) {
     useGSAP(
         () => {
             const select = gsap.utils.selector(scope);
@@ -29,9 +29,23 @@ export function useAnimation(scope) {
                     },
                 );
             });
+        },
+        { scope },
+    );
+
+    useGSAP(
+        () => {
+            const select = gsap.utils.selector(scope);
+            const items = select(".slide-up-instant");
+            if (!items.length) return;
+
+            if (!ready) {
+                gsap.set(items, { y: 20, opacity: 0 });
+                return;
+            }
 
             gsap.fromTo(
-                ".slide-up-instant",
+                items,
                 {
                     y: 20,
                     opacity: 0,
@@ -39,14 +53,14 @@ export function useAnimation(scope) {
                 {
                     y: 0,
                     opacity: 1,
-                    duration: 1.7,
-                    delay: 0.5,
-                    stagger: 0.3,
+                    duration: 1.1,
+                    delay: 0.15,
+                    stagger: 0.18,
                     ease: "power2.out",
                     overwrite: true,
                 },
             );
         },
-        { scope },
+        { scope, dependencies: [ready] },
     );
 }

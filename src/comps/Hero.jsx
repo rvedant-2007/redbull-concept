@@ -2,10 +2,10 @@ import { RedBull } from "./RedBull";
 import { useAnimation } from "../animations";
 import { useRef } from "react";
 
-export function Hero() {
+export function Hero({ ready = true }) {
     const cont = useRef(null);
 
-    useAnimation(cont);
+    useAnimation(cont, ready);
     return (
         <section
             ref={cont}

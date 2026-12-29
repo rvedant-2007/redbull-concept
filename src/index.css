@@ -16,3 +16,41 @@
 html {
     scroll-behavior: smooth;
 }
+
+.preloader-progress {
+    --progress-bar-radius: 0px;
+    --progress-bar-track: color-mix(in srgb, var(--color-silver) 15%, transparent);
+    --progress-bar-fill: var(--color-solar);
+
+    appearance: none;
+    border: 0 solid;
+    border-radius: var(--progress-bar-radius);
+    overflow: clip;
+    background: var(--progress-bar-track);
+}
+
+.preloader-progress::-webkit-progress-bar {
+    background: transparent;
+}
+
+.preloader-progress::-webkit-progress-value {
+    background: var(--progress-bar-fill);
+    border-radius: var(--progress-bar-radius);
+    transition: inline-size 0.12s linear;
+}
+
+.preloader-progress::-moz-progress-bar {
+    background: var(--progress-bar-fill);
+    border-radius: var(--progress-bar-radius);
+    transition: inline-size 0.12s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader-progress::-webkit-progress-value {
+        transition: none;
+    }
+
+    .preloader-progress::-moz-progress-bar {
+        transition: none;
+    }
+}

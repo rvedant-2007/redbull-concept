@@ -3,14 +3,18 @@ import { Canvas } from "@react-three/fiber";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const RedBullModel = () => {
+const RedBullModel = ({ onReady }) => {
     const { scene } = useGLTF("/models/red_bull.glb");
 
     const model = useRef(null);
     const innerModel = useRef(null);
+
+    useEffect(() => {
+        onReady?.();
+    }, [onReady]);
 
     useGSAP(() => {
         let posX = 0;
@@ -97,7 +101,7 @@ const RedBullModel = () => {
     );
 };
 
-export function RedBull() {
+export function RedBull({ onReady }) {
     const [active, setActive] = useState(true);
 
     useGSAP(() => {
@@ -106,6 +110,7 @@ export function RedBull() {
             start: "top top",
             onEnter: () => setActive(false),
             onLeaveBack: () => setActive(true),
+            onRefresh: (self) => setActive(self.progress === 0),
         });
     });
 
@@ -116,10 +121,16 @@ export function RedBull() {
                 camera={{ position: [0, 0, 12], fov: 40 }}
                 frameloop={active ? "always" : "never"}
             >
-                <ambientLight intensity={1} color={"white"} />
-                <Environment preset="city" />
-                <RedBullModel />
+                <ambientLight intensity={2} color={"white"} />
+                <Suspense fallback={null}>
+                    <Environment preset="studio" />
+                </Suspense>
+                <Suspense fallback={null}>
+                    <RedBullModel onReady={onReady} />
+                </Suspense>
             </Canvas>
         </div>
     );
 }
+
+useGLTF.preload("/models/red_bull.glb");
