@@ -40,10 +40,10 @@ export function Hero() {
                         </span>
                     </span>
                 </div>
-                <span className="font-body text-md lg:text-xl absolute bottom-4 left-4 text-center flex flex-col items-center gap-2">
+                <span className="font-body text-md lg:text-xl absolute bottom-4 left-4 text-center">
                     <h1>Giving wiiings since 1987</h1>
                 </span>
-                <span className="font-body text-xs md:text-lg absolute bottom-4 right-4 text-center">
+                <span className="font-body text-xs lg:text-lg absolute bottom-4 right-4 text-center">
                     <h1>SCROLL TO EXPLORE ↓</h1>
                 </span>
             </div>

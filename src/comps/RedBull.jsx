@@ -112,7 +112,7 @@ export function RedBull() {
     return (
         <div className="bg-transparent pointer-events-none h-screen w-full fixed top-0 z-1">
             <Canvas
-                className="bg-transparent h-full w-full"
+                className="bg-transparent h-full w-full pointer-events-none"
                 camera={{ position: [0, 0, 12], fov: 40 }}
                 frameloop={active ? "always" : "never"}
             >

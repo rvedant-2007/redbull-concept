@@ -18,7 +18,6 @@ export default function App() {
 
             <section className="relative z-30 bg-midnight">
                 <Editions />
-                <Beyound />
                 <Footer />
             </section>
         </main>
