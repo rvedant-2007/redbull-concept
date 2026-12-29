@@ -63,6 +63,19 @@ export function Footer() {
                     </button>
                 </span>
             </div>
+            <div className="w-full px-4 lg:px-8 pb-4 pt-1 flex items-center justify-end border-t border-racing/20">
+                <p className="font-sub text-[10px] sm:text-xs uppercase tracking-[0.2em] text-silver/65">
+                    Fueled by{" "}
+                    <a
+                        href="https://vethanthavel.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-solar hover:text-silver underline decoration-solar/50 underline-offset-4 transition-colors duration-300"
+                    >
+                        Ved
+                    </a>
+                </p>
+            </div>
         </footer>
     );
 }
